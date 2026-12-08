@@ -83,6 +83,8 @@ interface Strings {
   foreground: string;
   background: string;
   emptyHint: string;
+  /** The canvas's accessible name, with the encoded content. */
+  codeLabel: (payload: string) => string;
   downloadPng: string;
   downloadSvg: string;
 }
@@ -116,6 +118,7 @@ const STRINGS = {
     foreground: "Vordergrund",
     background: "Hintergrund",
     emptyHint: "Sobald Daten eingetragen sind, entsteht hier der QR-Code.",
+    codeLabel: (payload) => `QR-Code mit dem Inhalt: ${payload}`,
     downloadPng: "PNG herunterladen",
     downloadSvg: "SVG herunterladen",
   },
@@ -146,6 +149,7 @@ const STRINGS = {
     foreground: "Foreground",
     background: "Background",
     emptyHint: "Enter some data to generate the QR code.",
+    codeLabel: (payload) => `QR code containing: ${payload}`,
     downloadPng: "Download PNG",
     downloadSvg: "Download SVG",
   },
@@ -357,7 +361,15 @@ export default function QrCode({ lang = "de" }: Props) {
             of revealing it, so there was no scrollbar and no warning — the
             preview, the download buttons and the page's right edge were simply
             gone on a phone. */}
-        <canvas ref={canvasRef} width={size} height={size} className="tds-card h-auto max-w-full" />
+        <canvas
+          ref={canvasRef}
+          width={size}
+          height={size}
+          className="tds-card h-auto max-w-full"
+          role="img"
+          aria-label={payload ? t.codeLabel(payload) : undefined}
+          aria-hidden={payload ? undefined : true}
+        />
         <Alert>{error}</Alert>
         {!payload && !error && <p className="text-sm opacity-70">{t.emptyHint}</p>}
         <div className="flex gap-2">

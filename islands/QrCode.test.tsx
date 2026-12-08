@@ -344,3 +344,12 @@ describe("in English", () => {
     await waitFor(() => expect(lastPayload()).toMatch(/^WIFI:S:Werkstatt;T:WPA;/));
   });
 });
+
+describe("the preview for screen readers", () => {
+  it("is an image named after what it encodes, and hidden while empty", async () => {
+    render(<QrCode />);
+    expect(screen.getByRole("img", { name: "QR-Code mit dem Inhalt: https://tracht-digital.de" })).toBeTruthy();
+    await user().clear(screen.getByLabelText("URL oder Text"));
+    await waitFor(() => expect(screen.queryByRole("img")).toBeNull());
+  });
+});
